@@ -65,6 +65,7 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; b
 .steps li.done::before, .steps li.now::before { background: var(--accent); }
 .steps li.now { color: var(--fg); font-weight: 600; }
 .steps span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .steps span { white-space: normal; } }
 
 .proto-note { font-size: 0.78rem; color: var(--muted); background: var(--sunken); border-radius: 8px; padding: 8px 12px; }
 
