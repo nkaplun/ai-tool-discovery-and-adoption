@@ -71,6 +71,11 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; b
 main { padding-block: 28px 64px; }
 .screen { display: flex; flex-direction: column; gap: 22px; }
 .lede { color: var(--muted); max-width: 60ch; }
+.lede b { color: var(--fg); }
+.howto { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.howto li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; font-size: 0.88rem; display: flex; gap: 8px; align-items: baseline; }
+.howto li b { color: var(--accent); }
+@media (max-width: 640px) { .howto { grid-template-columns: 1fr 1fr; } }
 .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 
 /* Form bits */
@@ -166,10 +171,10 @@ ol.steps-list { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
       <p class="trust"><b>No paid placements.</b> Tools can't pay to be listed or ranked.</p>
     </div>
     <ol class="steps" id="steps" aria-label="Progress">
-      <li><span>1. Describe</span></li>
-      <li><span>2. Details</span></li>
-      <li><span>3. Matches</span></li>
-      <li><span>4. Try it</span></li>
+      <li><span>1. What went wrong</span></li>
+      <li><span>2. Budget</span></li>
+      <li><span>3. Compare tools</span></li>
+      <li><span>4. Try one</span></li>
     </ol>
   </div>
 </header>
@@ -413,7 +418,13 @@ function viewDescribe() {
   <section class="screen" aria-labelledby="h-describe">
     <div style="display:flex;flex-direction:column;gap:10px">
       <h1 id="h-describe">What is your AI tool failing at?</h1>
-      <p class="lede">Describe the task that just went wrong. We'll suggest two or three tools that people like you used for the same kind of task, and show you how each is different from what you already use.</p>
+      <p class="lede"><b>Toolfit doesn't answer your question.</b> It finds a different AI tool that can.</p>
+      <ol class="howto" aria-label="How Toolfit works">
+        <li><b>1</b>Tell us what your tool got wrong</li>
+        <li><b>2</b>Set your budget</li>
+        <li><b>3</b>Compare 3 tools</li>
+        <li><b>4</b>Try one on your task</li>
+      </ol>
     </div>
     <div class="field">
       <label for="task">The task</label>
@@ -508,12 +519,11 @@ function cardHTML(t, i, sc) {
       <p>${esc(t.diff)}</p>
     </div>
     <div class="evidence">
-      <span class="eyebrow">From people with a similar task</span>
       <div class="stat"><span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span><b>${t.kept} of ${t.tried}</b> kept using it after trying it for this kind of task</span></div>
-      ${t.quotes.map(([q, w]) => `<blockquote class="quote" style="margin:0">"${esc(q)}"<cite>${esc(w)}</cite></blockquote>`).join("")}
     </div>
     <details class="more">
-      <summary>What's underneath, and things to check</summary>
+      <summary>What people said, and what's underneath</summary>
+      ${t.quotes.map(([q, w]) => `<blockquote class="quote" style="margin:8px 0 0">"${esc(q)}"<cite>${esc(w)}</cite></blockquote>`).join("")}
       <ul>
         <li><b>AI model:</b> ${esc(t.underneath)}</li>
         ${ctx ? `<li><b>${state.where === "work" ? "At work" : "For school"}:</b> ${esc(ctx)}</li>` : ""}
@@ -538,7 +548,7 @@ function viewMatches() {
       ${recapHTML()}
       <div style="display:flex;flex-direction:column;gap:10px">
         <h1 id="h-matches">${tools.length} tools that fit this task</h1>
-        <p class="lede">Ranked by how often people with a similar task kept using them. Each one shows what's actually different from ${esc(state.current)}, so you can skip the ones that are the same thing in a new wrapper.</p>
+        <p class="lede">Ranked by how often people with a similar task kept using them.</p>
       </div>
       <div class="matches">${tools.map((t, i) => cardHTML(t, i, sc)).join("")}</div>
       <div class="actions">
