@@ -164,6 +164,10 @@ ol.steps-list { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
   .example { flex-direction: column; gap: 2px; }
   .recap .edit { margin-left: 0; }
 }
+.understood { margin: 0; color: var(--muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.understood .eyebrow { margin-right: 2px; }
+.understood .btn.link { padding: 0; }
+.group-head { font-size: 1.15rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
 </style>
 
 <header class="top">
@@ -208,13 +212,14 @@ async function api(path, body) {
 async function loadMatches() {
   const data = await api("/api/match", { task: state.task, current: state.current, budget: state.budget, where: state.where });
   state.scenario = data.scenario;
+  state.understood = data.understood;
   state.tools = data.tools;
   return data.tools;
 }
 
 /* ---------------- State ---------------- */
 const state = {
-  task: "", current: null, scenario: null, tools: [],
+  task: "", current: null, scenario: null, understood: null, tools: [],
   budget: null, where: null,
   picked: null, checked: {}, report: null, note: "", updated: null
 };
@@ -241,8 +246,6 @@ function ensureDefaults() {
     const s = OPTIONS.examples[0];
     state.task = s.example; state.current = s.current;
   }
-  if (!state.budget) state.budget = "free";
-  if (!state.where) state.where = "school";
 }
 function recapHTML(editTo = "describe") {
   return `<div class="recap"><span class="eyebrow">Your task</span><q>${esc(state.task)}</q><span class="hint">Using ${esc(state.current)}</span><button class="btn link edit" data-go="${editTo}" type="button">Edit</button></div>`;
@@ -263,6 +266,8 @@ function showError(message, retryTo) {
 async function ensureTools() {
   ensureDefaults();
   if (!state.tools.length) await loadMatches();
+  // Nothing matched this task, so there is no tool to try: back to Matches.
+  if (!state.tools.length) { go("matches"); throw new Error("no-match"); }
 }
 
 /* ---------------- Screens ---------------- */
@@ -336,7 +341,7 @@ function viewDetails() {
     ${recapHTML()}
     <div style="display:flex;flex-direction:column;gap:10px">
       <h1 id="h-details">Two quick questions</h1>
-      <p class="lede">These rule out tools you can't actually use. You can skip them.</p>
+      <p class="lede">These rule out tools you can't actually use. Skip them to see every tool at every price.</p>
     </div>
     ${optionGroup("budget", "What can you spend?", [["free", "Free only", "Free tools or free tiers"], ["twenty", "Up to $20 a month", "One personal subscription"], ["paid", "My school or work pays", "Team or company plan"]])}
     ${optionGroup("where", "Where will you use it?", [["school", "For school", "Course policies may apply"], ["work", "At work", "May need IT or security approval"], ["personal", "Personal projects", "No approval needed"]])}
@@ -346,11 +351,7 @@ function viewDetails() {
     </div>
   </section>`;
   main.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", () => { state[r.name] = r.value; state.tools = []; }));
-  document.getElementById("to-matches").addEventListener("click", () => {
-    if (!state.budget) state.budget = "paid";
-    if (!state.where) state.where = "personal";
-    go("matches");
-  });
+  document.getElementById("to-matches").addEventListener("click", () => go("matches"));
 }
 
 function cardHTML(t, i, sc) {
@@ -385,7 +386,7 @@ function cardHTML(t, i, sc) {
       </ul>
     </details>
     <div class="actions">
-      <button class="btn" data-try="${t.id}" type="button">Try it on my task</button>
+      <button class="btn${t.over ? " ghost" : ""}" data-try="${t.id}" type="button">Try it on my task</button>
     </div>
   </article>`;
 }
@@ -399,14 +400,34 @@ async function viewMatches() {
   {
     if (location.hash !== "#matches") return;
     const sc = state.scenario;
+    if (!tools.length) { viewNoMatch(); return; }
+    const fits = tools.filter(t => !t.over), over = tools.filter(t => t.over);
+    const plural = n => `${n} tool${n === 1 ? "" : "s"}`;
+    let heading, lede;
+    if (!state.budget) {
+      heading = `${plural(tools.length)} that fit this task`;
+      lede = "Showing every price, since you didn't set a budget. Ranked by how often people with a similar task kept using them.";
+    } else if (!over.length) {
+      heading = `${plural(tools.length)} that fit this task and your budget`;
+      lede = "Ranked by how often people with a similar task kept using them.";
+    } else if (!fits.length) {
+      heading = "No tools in your budget for this task";
+      lede = "These are the closest options if you can spend more. Ranked by how often people with a similar task kept using them.";
+    } else {
+      heading = `${plural(fits.length)} in your budget`;
+      lede = `Plus ${over.length} more below if you can spend more. Ranked by how often people with a similar task kept using them.`;
+    }
     main.innerHTML = `
     <section class="screen" aria-labelledby="h-matches">
       ${recapHTML()}
+      <p class="understood"><span class="eyebrow">We read this as</span> ${esc(state.understood)}. <button class="btn link" data-go="describe" type="button">Not right? Edit your task</button></p>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <h1 id="h-matches">${tools.length} tools that fit this task</h1>
-        <p class="lede">Ranked by how often people with a similar task kept using them.</p>
+        <h1 id="h-matches">${heading}</h1>
+        <p class="lede">${lede}</p>
       </div>
-      <div class="matches">${tools.map((t, i) => cardHTML(t, i, sc)).join("")}</div>
+      <div class="matches">${fits.map((t, i) => cardHTML(t, i, sc)).join("")}</div>
+      ${over.length && fits.length ? `<h2 class="group-head">Over your budget</h2>` : ""}
+      ${over.length ? `<div class="matches">${over.map((t, i) => cardHTML(t, fits.length + i, sc)).join("")}</div>` : ""}
       <div class="actions">
         <button class="btn ghost" data-go="details" type="button">Change budget or setting</button>
         <button class="btn link" id="restart" type="button">Start a new search</button>
@@ -421,11 +442,34 @@ async function viewMatches() {
   }
 }
 
+function viewNoMatch() {
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="h-matches">
+    ${recapHTML()}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <h1 id="h-matches">We don't have tools for this kind of task yet</h1>
+      <p class="lede">Rather than guess, Toolfit only suggests tools when it knows people have used them for a task like yours. This prototype covers three kinds of task. Edit your description, or start from one of these:</p>
+    </div>
+    <div class="examples">
+      ${OPTIONS.examples.map((s, k) => `<button type="button" class="example" data-example="${k}"><span class="what">${esc(s.example)}</span><span class="who">${esc(s.who)} · ${esc(s.current)}</span></button>`).join("")}
+    </div>
+    <div class="actions">
+      <button class="btn" data-go="describe" type="button">Edit my task</button>
+    </div>
+  </section>`;
+  main.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", () => {
+    const s = OPTIONS.examples[b.dataset.example];
+    state.task = s.example; state.current = s.current; state.tools = [];
+    render();
+  }));
+  bindGo();
+}
+
 function pickedTool() {
   return state.tools.find(t => t.id === state.picked) || state.tools[0];
 }
 async function viewTry() {
-  try { await ensureTools(); } catch (e) { showError(e.message, "try"); return; }
+  try { await ensureTools(); } catch (e) { if (e.message !== "no-match") showError(e.message, "try"); return; }
   const t = pickedTool(); state.picked = t.id;
   setStep(4);
   main.innerHTML = `
@@ -478,7 +522,7 @@ function selectPrompt() {
 }
 
 async function viewReport() {
-  try { await ensureTools(); } catch (e) { showError(e.message, "report"); return; }
+  try { await ensureTools(); } catch (e) { if (e.message !== "no-match") showError(e.message, "report"); return; }
   const t = pickedTool();
   setStep(4);
   const passed = Object.values(state.checked).filter(Boolean).length;
@@ -523,7 +567,7 @@ async function viewReport() {
 }
 
 async function viewDone() {
-  try { await ensureTools(); } catch (e) { showError(e.message, "done"); return; }
+  try { await ensureTools(); } catch (e) { if (e.message !== "no-match") showError(e.message, "done"); return; }
   const t = pickedTool();
   setStep(4);
   const u = state.updated && state.updated.id === t.id ? state.updated : null;
@@ -546,7 +590,7 @@ async function viewDone() {
 }
 
 function restart() {
-  Object.assign(state, { task: "", current: null, scenario: null, tools: [], budget: null, where: null, picked: null, checked: {}, report: null, note: "", updated: null });
+  Object.assign(state, { task: "", current: null, scenario: null, understood: null, tools: [], budget: null, where: null, picked: null, checked: {}, report: null, note: "", updated: null });
   go("describe");
 }
 function bindGo() {

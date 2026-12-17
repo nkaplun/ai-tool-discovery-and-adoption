@@ -13,6 +13,7 @@
       "example": "ChatGPT won't answer a question for my biology assignment",
       "who": "Undergrad, biology",
       "current": "ChatGPT",
+      "understood": "An AI tool refused or couldn't help with a school question",
       "tools": [
         {
           "id": "notebooklm",
@@ -131,6 +132,7 @@
       "example": "Ran out of Cursor credits in the middle of an urgent bug fix",
       "who": "Software developer",
       "current": "Cursor",
+      "understood": "Your coding assistant ran out of credits or stopped working",
       "tools": [
         {
           "id": "codex",
@@ -249,6 +251,7 @@
       "example": "Our marketing team needs a simpler AI tool that IT will approve",
       "who": "Engineer supporting another team",
       "current": "Claude Code",
+      "understood": "An AI tool a non-technical team can use and IT will approve",
       "tools": [
         {
           "id": "claudedesktop",

@@ -26,13 +26,16 @@ function createApp() {
     if (error) return res.status(400).json({ error });
 
     const { scenarios } = store.loadTools();
-    const key = pickScenario(body.task, body.current);
+    const key = pickScenario(body.task);
+    // Toolfit has no tools for this kind of task: say so instead of guessing.
+    if (!key) return res.json({ scenario: null, understood: null, tools: [] });
+
     const reports = store.loadReports();
     // Add saved reports to the counts first, so the ranking uses the
     // up-to-date numbers.
     const withCounts = { ...scenarios[key], tools: scenarios[key].tools.map(t => store.withReports(t, key, reports)) };
     const tools = matchTools(withCounts, body.current, body.budget);
-    res.json({ scenario: key, tools });
+    res.json({ scenario: key, understood: scenarios[key].understood, tools });
   });
 
   app.post("/api/reports", (req, res) => {

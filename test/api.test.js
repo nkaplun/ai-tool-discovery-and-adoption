@@ -32,6 +32,19 @@ test("POST /api/match returns three tools for the biology task", async () => {
   assert.deepStrictEqual(data.tools.map(t => t.name), ["NotebookLM", "Claude", "Perplexity"]);
 });
 
+test("POST /api/match says how it read the task", async () => {
+  const data = await (await post("/api/match", bioTask)).json();
+  assert.match(data.understood, /school question/);
+});
+
+test("POST /api/match returns no tools for a task it doesn't cover", async () => {
+  const res = await post("/api/match", { ...bioTask, task: "Help me write a poem for my mom" });
+  assert.strictEqual(res.status, 200);
+  const data = await res.json();
+  assert.strictEqual(data.scenario, null);
+  assert.deepStrictEqual(data.tools, []);
+});
+
 test("POST /api/match rejects a task that is too short", async () => {
   const res = await post("/api/match", { ...bioTask, task: "help" });
   assert.strictEqual(res.status, 400);

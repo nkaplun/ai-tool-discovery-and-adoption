@@ -69,7 +69,7 @@ The rest (H7 to H11) are small, and some are expected in a prototype with sample
 
 ## 5. Changes
 
-Proposed fixes, highest severity first. TODO (Jawad): confirm the top 2 or 3 by Thu noon, then Nicholas builds them and we add before/after screenshots.
+Proposed fixes, highest severity first. These are the fixes we proposed. We built H1, H2 and H3 (see below). H4 to H6 are future work.
 
 | # | Proposed fix | Effort |
 |---|---|---|
@@ -82,4 +82,26 @@ Proposed fixes, highest severity first. TODO (Jawad): confirm the top 2 or 3 by 
 
 We recommend **H1, H2 and H3** as the fixes to build, because they are the highest severity and all three affect the main promise of the product.
 
-TODO (after fixes): for each fix, what changed, a before/after screenshot, and how it addresses the heuristic.
+### Changes we built (H1, H2, H3)
+
+Built Dec 17 (Nicholas). Screenshots are in `before_after/`.
+
+**H1: Any task got a confident answer.** (#1 Visibility of system status, #2 Match with the real world)
+- **Before:** "Help me write a poem for my mom's birthday" showed the three biology homework tools under "3 tools that fit this task". ![H1 before](before_after/H1_before.png)
+- **After:** Toolfit now says "We don't have tools for this kind of task yet", explains that it only suggests tools it has evidence for, and offers the three example tasks plus "Edit my task". When a task does match, a new line above the cards says how Toolfit read it ("We read this as: Your coding assistant ran out of credits or stopped working") with a "Not right? Edit your task" link. ![H1 after](before_after/H1_after.png)
+- **Also fixed while building this:** matching used to read the current tool's name too, so any task from a "Claude Code" user counted as a coding task, because the name contains "code". Matching now reads only the task description.
+- **Why it helps:** users can see what Toolfit understood and catch a wrong match, instead of trusting a confident wrong answer. Our interviews showed trust in recommendations is already low, so this protects the product's main promise.
+
+**H2: "3 tools that fit" when 2 were over budget.** (#4 Consistency and standards, #5 Error prevention)
+- **Before:** Cursor task with "Free only": heading "3 tools that fit this task", and every card had the same green "Try it on my task" button. ![H2 before](before_after/H2_before.png)
+- **After:** the heading says "1 tool in your budget", with "Plus 2 more below if you can spend more" underneath. Over-budget tools sit below an "Over your budget" divider and have a lighter outline button. If nothing fits, the heading says "No tools in your budget for this task". ![H2 after](before_after/H2_after.png)
+- **Why it helps:** the heading now matches what's on screen, and the strongest button points to a tool the user can actually afford.
+
+**H3: Budget screen said "skip" but answers were already picked.** (#2 Match with the real world, #1 Visibility of system status)
+- **Before:** "Free only" and "For school" were pre-selected, so skipping quietly filtered results as a free-only student. ![H3 before](before_after/H3_before.png)
+- **After:** nothing is pre-selected, the text says "Skip them to see every tool at every price", and a user who skips sees "Showing every price, since you didn't set a budget" on the matches page. ![H3 after](before_after/H3_after.png)
+- **Why it helps:** the screen does what it says, and no one is filtered by a choice they never made.
+
+All 16 automated tests pass (`npm test`), including new tests for the "no match" case, matching on the description only, and "no budget set".
+
+TODO (Jawad): check this against your own pass, and add anything you'd change.

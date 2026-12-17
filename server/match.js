@@ -5,13 +5,24 @@
 const BUDGETS = ["free", "twenty", "paid"];
 const SETTINGS = ["school", "work", "personal"];
 
-// Pick the example task closest to what the user typed. The prototype has
-// three example tasks; keywords decide which one a description falls under.
-function pickScenario(text, current) {
-  const t = (String(text) + " " + (current || "")).toLowerCase();
-  if (/market|team|it |approve|non-technical|nontechnical|company/.test(t)) return "team";
-  if (/cursor|token|credit|bug|code|deploy|repo|copilot/.test(t)) return "tokens";
-  return "bio";
+// Keywords for each example task. The prototype only has tools for these
+// three kinds of task; anything else gets "no match" instead of a guess.
+const KEYWORDS = {
+  team: /market|team|approv|non-?technical|company|coworker|colleague/,
+  tokens: /cursor|token|credit|bug|code|coding|deploy|repo|copilot|programming|developer/,
+  bio: /homework|assignment|class|course|biology|science|study|exam|essay|reading|lecture|school|refus|won.?t answer|wouldn.?t answer|declin/
+};
+
+// Pick the example task closest to what the user typed, or null if the
+// description doesn't fit any of them. Only the description is used: the
+// current tool's name would mislead (every task from a "Claude Code" user
+// would look like a coding task).
+function pickScenario(text) {
+  const t = String(text).toLowerCase();
+  for (const key of ["team", "tokens", "bio"]) {
+    if (KEYWORDS[key].test(t)) return key;
+  }
+  return null;
 }
 
 // Tool price tiers: 0 = free option, 1 = about $20/month, 2 = team/company plan.

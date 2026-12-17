@@ -33,3 +33,17 @@ test("within budget, the tool most people kept comes first", () => {
   const names = matchTools(scenarios.bio, "ChatGPT", "free").map(t => t.name);
   assert.deepStrictEqual(names, ["NotebookLM", "Claude", "Perplexity"]);
 });
+
+test("tasks outside the sample data get no match instead of a guess", () => {
+  assert.strictEqual(pickScenario("Help me write a poem for my mom"), null);
+  assert.strictEqual(pickScenario("ChatGPT keeps messing up my Excel formulas"), null);
+});
+
+test("the current tool's name doesn't decide the match", () => {
+  // "Claude Code" contains "code", but a poem is still not a coding task
+  assert.strictEqual(pickScenario("Help me write a poem", "Claude Code"), null);
+});
+
+test("with no budget set, nothing is flagged as over budget", () => {
+  assert.ok(matchTools(scenarios.team, "Claude Code", null).every(t => !t.over));
+});
