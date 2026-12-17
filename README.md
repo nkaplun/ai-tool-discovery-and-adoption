@@ -18,8 +18,8 @@ New AI tools are released constantly, and students and early-career professional
 
 Toolfit is a task-first AI tool finder. Instead of browsing a directory, the user describes the task their current AI tool just failed at, adds budget and setting, and gets three matches. Each match explains how it differs from the tool they already use, flags tools that run on the same underlying model, and shows evidence from people with a similar task. The user then tries a suggested test prompt on their own task and reports back whether it worked.
 
-- **Live prototype:** https://claude.ai/artifact/XeR7ZQSwKqtoHiH4XvmG2E
-- **Run locally:** open `prototype/index.html` in any browser. It is a single HTML file with plain JavaScript and no build step.
+- **Run locally:** install Node.js 18 or newer, then in this folder run `npm install` and `npm start`, and open http://localhost:3000. `npm test` runs the tests; `npm run reset` clears saved reports.
+- **Earlier version (no server, reports not saved):** https://claude.ai/artifact/XeR7ZQSwKqtoHiH4XvmG2E
 - **Screenshots:** `prototype/screens/`
 
 The tool data, prices, and user reports in the prototype are illustrative sample data, not interview findings. Matching currently covers three example tasks drawn from our interviews.

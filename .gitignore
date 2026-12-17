@@ -1,0 +1,5 @@
+node_modules/
+# Reports saved while running the app (npm run reset deletes this)
+server/data/reports.json
+server/data/reports.json.tmp
+.DS_Store

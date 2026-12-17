@@ -1,0 +1,18 @@
+{
+  "name": "toolfit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toolfit: a task-first AI tool finder (CS5340 HCI, Fall 2026, Group 4)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "reset": "node server/reset.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
