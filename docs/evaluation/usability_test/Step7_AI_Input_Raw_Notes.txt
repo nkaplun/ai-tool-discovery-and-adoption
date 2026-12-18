@@ -1,0 +1,17 @@
+Here are anonymized notes from 3 usability sessions of our app. Group them into themes, say how many participants each theme affects, and link each to a Nielsen heuristic. Use only what is in the notes and quote the note behind each theme.
+
+App: Toolfit, a clickable prototype that helps people find a different AI tool when their current one fails at a task. The user describes the task, sets budget and setting, sees three suggested tools, tries one, and reports whether it worked.
+Task 1: a student whose ChatGPT refused a biology homework question, no budget, finds another tool.
+Task 2: a developer who ran out of Cursor credits finds another tool and checks whether it is a different AI or the same one.
+Task 3: they report the tool didn't work and find something else to try.
+
+Raw notes (participant, task: observations):
+P1, Task 1: information hard to find | subtext is confusing, take to the outside app
+P1, Task 2: information hard to find again | models are similar, it should give different options
+P1, Task 3: still give the similar information | all worked out
+P2, Task 1: Interface is not user friendly | expected from tool to answer the question like LLM
+P2, Task 2: Don't know where it was leading | had to find the purpose of website confused
+P2, Task 3: worked okay | it worked out well she understood
+P3, Task 1: Interface is not user friendly | confusing amount of text
+P3, Task 2: Don't know where it was leading again | if similar models, try different options
+P3, Task 3: worked okay | worked well and task understood end to end
