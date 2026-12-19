@@ -6,7 +6,7 @@ CS5340 Human-Computer Interaction, Fall 2026, Project F26_4 (Group 4)
 
 - **Status:** Final project demo
 - **Repository:** https://github.com/nkaplun/ai-tool-discovery-and-adoption
-- **Recorded demo:** _Video link will be added before submission._
+- **Recorded demo:** https://youtu.be/nGFODBQPDZ0
 
 ## Team Members
 
