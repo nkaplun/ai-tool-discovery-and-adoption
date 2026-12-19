@@ -213,13 +213,11 @@ The main usability improvements clarified Toolfit's purpose on the first screen 
 
 ## Reproducibility Check
 
-Before submission, a student from another team will clone the repository on a different computer and complete the video task using only this README.
+We were not able to arrange a tester from another team before the deadline. Instead:
 
-- **Tester:** _To be added_
-- **Date:** _To be added_
-- **Computer/operating system:** _To be added_
-- **Result:** _To be added_
-- **Problems found and fixed:** _To be added_
+- **Fresh copy on macOS (Dec 16 to 18):** Claude Code copied the repository without `node_modules` on Nicholas's laptop, ran `npm install`, `npm test` (all tests pass) and `npm start`, and completed the video task in an automated Chrome browser. The README screenshots were regenerated this way on Dec 18.
+- **Jawad's computer (Dec 18):** Jawad followed the setup steps and reports that all 16 tests pass.
+- **Problems found and fixed:** matching used the current tool's name as well as the task, so "Claude Code" made every task look like a coding task; it now uses only the task description. The page now shows a clear message if the server is not running.
 
 ## Credits and AI-Tool Disclosure
 
@@ -227,7 +225,7 @@ Before submission, a student from another team will clone the repository on a di
 - [Express](https://expressjs.com/) is used to serve the frontend and provide the API.
 - Interface fonts are loaded from [Google Fonts](https://fonts.google.com/): Bricolage Grotesque, Instrument Sans and JetBrains Mono.
 - Product names belong to their respective companies. Tool information and user evidence are illustrative prototype data, not endorsements or paid placements.
-- Claude was used during early prototype iteration and to group anonymized usability notes. The team reviewed the output against the raw notes and corrected unsupported interpretations.
+- Claude (Anthropic) was used throughout the project: to build the Phase 3 prototype; through Claude Code, to write the Express backend, the automated tests and the heuristic fixes H1 to H3; to draft the first heuristic-evaluation pass and video narration; and to group anonymized usability notes. The team reviewed, tested and edited all of it.
 - ChatGPT/Codex assisted with documentation, organizing the independent heuristic pass and repository edits. The team reviewed and approved the final content.
 
 ## Earlier Prototype
