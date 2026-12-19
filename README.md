@@ -213,7 +213,11 @@ The main usability improvements clarified Toolfit's purpose on the first screen 
 
 ## Reproducibility Check
 
-We were not able to arrange a tester from another team before the deadline. Instead:
+- **Tester:** Weisi Chen (Group 3)
+- **Date:** December 18, 2026
+- **Result:** She successfully ran the project on a different computer and completed the demo task using only the README. No issues were reported, and no fixes were needed.
+
+### Additional Team Testing
 
 - **Fresh copy on macOS (Dec 16 to 18):** Claude Code copied the repository without `node_modules` on Nicholas's laptop, ran `npm install`, `npm test` (all tests pass) and `npm start`, and completed the video task in an automated Chrome browser. The README screenshots were regenerated this way on Dec 18.
 - **Jawad's computer (Dec 18):** Jawad followed the setup steps and reports that all 16 tests pass.
