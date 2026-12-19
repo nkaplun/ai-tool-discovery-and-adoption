@@ -91,7 +91,7 @@ Problem 3 needs more varied tool data, not an interface change, so we left it fo
 
 ## 8. Reflections
 
-**Jawad Hassan Basra:** [3 to 4 sentences: what surprised you most about watching real users? What would you test next?]
+**Jawad Hassan Basra:** Watching participants hesitate while comparing recommendations showed me that completing the tasks did not necessarily mean they trusted the results. I noticed that the usage numbers and explanations about how each tool differed influenced their decisions. This showed me that credibility is just as important as making the interface easy to use. Next, I would test whether new users can understand the updated recommendations and confidently choose a tool without assistance.
 
 **Nicholas Kaplun:** What surprised me most was how far apart the task ratings and the SUS were. Every participant finished every task and rated each one a 5 or higher, yet the overall SUS came out at 60, below average, so completing a task did not mean the product felt easy. Watching the sessions also showed me how much our one-line notes left out, since we could not go back later and see what a participant was looking at when they called the interface "not user friendly." Next, I would test whether people trust the "kept using it" numbers enough to act on them, and whether they read the yellow same-AI tag as information or as a warning.
 
